@@ -1,0 +1,46 @@
+[package]
+name = "taskcontrol-backend"
+version = "0.1.0"
+edition = "2021"
+description = "TaskControl — Task management service backend"
+
+[dependencies]
+# Web framework
+actix-web = "4"
+actix-cors = "0.7"
+actix-multipart = "0.7"
+actix-ws = "0.3"
+actix-rt = "2"
+
+# Async runtime
+tokio = { version = "1", features = ["full"] }
+futures-util = "0.3"
+
+# Database
+sqlx = { version = "0.8", features = ["runtime-tokio-rustls", "postgres", "uuid", "chrono", "migrate"] }
+
+# Redis
+deadpool-redis = "0.18"
+
+# Serialization
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+
+# Auth
+jsonwebtoken = "9"
+argon2 = "0.5"
+
+# Email
+lettre = { version = "0.11", default-features = false, features = ["tokio1-rustls-tls", "smtp-transport", "builder"] }
+
+# Utils
+uuid = { version = "1", features = ["v4", "serde"] }
+chrono = { version = "0.4", features = ["serde"] }
+dotenvy = "0.15"
+env_logger = "0.11"
+log = "0.4"
+thiserror = "2"
+validator = { version = "0.19", features = ["derive"] }
+mime_guess = "2"
+rand = "0.8"
+serde_urlencoded = "0.7.1"
